@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nóż Widelec - Kuchnia Domowa | Mistrz Kartaczy Gołdap</title>
+    <style>
+        /* Stylistyka: Tradycja, Domowe Jedzenie, Duma z nagrody */
+        :root {
+            --bg-color: #fcf9f2; /* Ciepły, chlebowy odcień */
+            --bg-card: #ffffff;
+            --text-main: #332922;
+            --primary: #a31d1d; /* Tradycyjna, głęboka czerwień */
+            --primary-hover: #801515;
+            --gold: #d4af37; /* Złoto dla "Mistrza" */
+            --fb-color: #1877F2;
+            --shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        
+        h1, h2, h3, h4, .logo { font-family: 'Georgia', serif; }
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        /* Nawigacja */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5vw; background: rgba(252, 249, 242, 0.95); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); backdrop-filter: blur(5px); border-bottom: 3px solid var(--primary); }
+        .logo { font-size: 26px; font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--text-main); }
+        
+        nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--text-main); font-size: 14px; text-transform: uppercase; font-weight: 700; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 101; }
+        .hamburger span { width: 30px; height: 3px; background-color: var(--primary); transition: 0.3s; }
+        .mobile-only { display: none; }
+
+        /* Pływający Przycisk FB */
+        .floating-fb {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--fb-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(24, 119, 242, 0.4);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .floating-fb:hover { transform: scale(1.1) rotate(5deg); }
+        .floating-fb svg { width: 30px; height: 30px; fill: white; }
+
+        /* Przyciski */
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; background-color: var(--primary); color: #fff !important; text-decoration: none; font-size: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; border: none; box-shadow: 0 4px 15px rgba(163, 29, 29, 0.3); }
+        .btn:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(163, 29, 29, 0.4); }
+        .btn-gold { background-color: var(--gold); color: #000 !important; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); }
+        .btn-gold:hover { background-color: #c5a02e; }
+
+        /* Hero */
+        .hero { 
+            height: 85vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                        url('https://img.wprost.pl/img/przepis-na-kartacze-z-miesem-sprawdz-sekret-dzieki-ktoremu-sie-nie-rozpadaja/2b/ce/27e950d4a4007d636xx182997fca.webp') center/cover; 
+            border-bottom: 5px solid var(--gold);
+        }
+        .hero-content { max-width: 800px; padding: 20px; }
+        .badge { display: inline-block; background: var(--gold); color: #000; padding: 8px 20px; font-size: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; border-radius: 4px; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        .hero-content h1 { font-size: 55px; color: #fff; margin-bottom: 20px; line-height: 1.2; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-content h1 span { color: var(--gold); }
+        .hero-content p { font-size: 20px; color: #eee; margin-bottom: 40px; font-weight: 400; }
+
+        /* Sekcje */
+        section { padding: 90px 5vw; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 40px; text-align: center; margin-bottom: 20px; color: var(--primary); }
+        h2 span { color: var(--text-main); }
+        .section-subtitle { text-align: center; color: #666; margin-bottom: 60px; font-size: 17px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+
+        /* Nagroda Mistrza (Złota Sekcja) */
+        .award-banner { background: linear-gradient(135deg, #fff9e6 0%, #f4e3b5 100%); border: 2px solid var(--gold); border-radius: 12px; padding: 60px 5vw; text-align: center; margin: -40px 5vw 40px; position: relative; z-index: 10; box-shadow: var(--shadow); }
+        .award-icon { font-size: 60px; margin-bottom: 15px; }
+        .award-banner h3 { font-size: 32px; color: #8a6a1c; margin-bottom: 15px; text-transform: uppercase; }
+        .award-banner p { font-size: 18px; color: #554415; font-weight: 500; max-width: 800px; margin: 0 auto; }
+
+        /* Menu Highlights */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .menu-card { background: var(--bg-card); padding: 40px; border-radius: 8px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--primary); transition: 0.3s; }
+        .menu-card:hover { transform: translateY(-5px); border-top-color: var(--gold); }
+        .menu-icon { font-size: 45px; margin-bottom: 15px; }
+        .menu-card h4 { font-size: 24px; color: var(--text-main); margin-bottom: 15px; }
+        .menu-card p { font-size: 15px; color: #666; margin-bottom: 20px; }
+        .price-tag { font-weight: bold; color: var(--primary); font-size: 18px; background: #faeded; padding: 5px 15px; border-radius: 20px; display: inline-block; }
+
+        /* Opinie */
+        .reviews-section { background-color: #2b221e; color: white; padding: 90px 5vw; margin-top: 40px; border-bottom: 5px solid var(--primary); }
+        .reviews-section h2 { color: white; }
+        .reviews-section h2 span { color: var(--gold); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .review-card { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 8px; border-left: 4px solid var(--gold); }
+        .stars { color: var(--gold); font-size: 20px; margin-bottom: 15px; letter-spacing: 2px; }
+        .review-text { font-style: italic; color: #ddd; margin-bottom: 25px; font-size: 16px; line-height: 1.8; }
+        .review-author { font-weight: bold; text-transform: uppercase; font-size: 13px; color: var(--gold); letter-spacing: 1px; }
+
+        /* Stopka */
+        footer { background: var(--bg-card); padding: 80px 5vw 30px; border-top: 1px solid #eaeaea; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { font-size: 22px; margin-bottom: 25px; color: var(--primary); }
+        .footer-col p { margin-bottom: 15px; font-size: 15px; color: #555; }
+        .footer-col a { color: var(--primary); text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .footer-col a:hover { color: var(--gold); }
+
+        .footer-bottom { text-align: center; border-top: 1px solid #eaeaea; margin-top: 60px; padding-top: 25px; font-size: 13px; color: #888; }
+
+        /* Wersja Mobilna */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav ul { position: fixed; top: 0; right: -100%; width: 85%; height: 100vh; background: var(--bg-color); flex-direction: column; justify-content: center; transition: 0.4s ease; box-shadow: -5px 0 20px rgba(0,0,0,0.1); border-left: 4px solid var(--primary); }
+            nav ul.active { right: 0; }
+            .mobile-only { display: block; margin-top: 15px; }
+            
+            .hero-content h1 { font-size: 40px; }
+            .award-banner { padding: 40px 20px; margin: -20px 20px 40px; }
+            .award-banner h3 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://www.facebook.com/share/1bF8sgSK4w/?mibextid=wwXIfr" target="_blank" class="floating-fb" title="Nasz Facebook">
+        <svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+    </a>
+
+    <nav>
+        <div class="logo">Nóż <span>Widelec</span></div>
+        <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <ul id="navMenu">
+            <li><a href="#nagroda" onclick="toggleMenu()">Mistrz Kartaczy</a></li>
+            <li><a href="#menu" onclick="toggleMenu()">Nasze Menu</a></li>
+            <li><a href="#opinie" onclick="toggleMenu()">Opinie</a></li>
+            <li><a href="#kontakt" onclick="toggleMenu()">Kontakt</a></li>
+            <li class="mobile-only"><a href="tel:730336747" class="btn">Zadzwoń do nas</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">Najlepsze w Gołdapiu</div>
+            <h1>Prawdziwa <br><span>Kuchnia Domowa.</span></h1>
+            <p>Nagrodzone kartacze, uczciwe, ogromne porcje i domowe obiady w świetnej cenie. Zjedz smacznie i do syta w klimatyzowanej sali.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:730336747" class="btn">Zadzwoń: 730 336 747</a>
+                <a href="#menu" class="btn btn-gold">Zobacz ofertę</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="award-banner" id="nagroda">
+        <div class="award-icon">🏆</div>
+        <h3>MISTRZ KARTACZY 2021</h3>
+        <p>Jesteśmy dumnymi zdobywcami prestiżowego tytułu z Regionalnego Festiwalu Pogranicza "Kartaczewo". Setki turystów i lokalnych mieszkańców potwierdzają – to właśnie u nas zjesz absolutnie najlepsze kartacze na Mazurach!</p>
+    </div>
+
+    <section id="menu" style="padding-top: 40px;">
+        <h2>Co dobrego <span>podajemy?</span></h2>
+        <p class="section-subtitle">Wielkie porcje, domowe receptury i ceny, które nie zrujnują portfela. Zapraszamy do naszego stołu.</p>
+        
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-icon">🥔</div>
+                <h4>Mistrzowskie Kartacze</h4>
+                <p>Nasz flagowy produkt. Wielkie, doskonale przyprawione kartacze ze świeżym mięsem, sowicie okraszone podsmażaną cebulką i skwarkami. Niebo w gębie!</p>
+                <div class="price-tag">Od 15 zł za szt.</div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍲</div>
+                <h4>Domowe Obiady</h4>
+                <p>Zupy jak u mamy (np. pyszna marchewkowa), wielkie schabowe z zestawem surówek, gołąbki i wiele więcej. Króluje u nas tradycyjny, polski smak.</p>
+                <div class="price-tag">Od 21 zł</div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍕</div>
+                <h4>Pizza & Burgery</h4>
+                <p>Masz ochotę na coś innego? Wypiekamy doskonałą pizzę w rozmiarach 30cm, 40cm, a nawet gigantyczną 50cm! W menu znajdziesz też soczyste burgery z frytkami.</p>
+                <div class="price-tag">Wielki Wybór</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="opinie" class="reviews-section">
+        <h2>Opinie, które <span>mówią same za siebie</span></h2>
+        <p class="section-subtitle" style="color: #bbb;">Setki opinii i średnia 4.2 ⭐ w Google. Goście chwalą smak, ceny i potężne porcje.</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Przepyszne jedzenie. Kartacze najlepsze jakie jadłam. Ogromne porcje, i niska cena ,25 zł za dwa kartacze. 15 zł 1 kartacz. Miejsce godne polecenia."</p>
+                <div class="review-author">— Ewa Szczuka (Lokalny Przewodnik)</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Bez cienia wątpliwości miejsce godne polecenia. Klimatyzowana sala i co najważniejsze PRZEPYSZNE domowe jedzenie. Świetne kartacze, które są bardzo dobrze doprawione i przygotowane. Bardzo smaczna zupa... Nie dość, że potrawy są smaczne to jeszcze są słuszne porcje."</p>
+                <div class="review-author">— Piotr Laging (Lokalny Przewodnik)</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Nóż Widelec - Kuchnia Domowa</h4>
+                <p>Prawdziwe, domowe jedzenie i Mistrzowskie Kartacze w Gołdapi. Idealne miejsce na obiad dla całej rodziny.</p>
+                
+                <a href="https://www.facebook.com/share/1bF8sgSK4w/?mibextid=wwXIfr" target="_blank" class="btn" style="background: var(--fb-color); box-shadow: none; margin-top: 10px;">
+                    <svg style="width:18px; fill:white; margin-right: 8px; vertical-align:text-bottom;" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                    Nasz Facebook
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Zamówienia na wynos</h4>
+                <p>Zadzwoń do nas i odbierz gorące jedzenie na miejscu. Organizujemy również imprezy okolicznościowe!</p>
+                <p style="margin-top: 15px; font-size: 26px; font-weight: bold; color: var(--primary);">
+                    <a href="tel:730336747">730 336 747</a>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Lokalizacja i Godziny</h4>
+                <p>📍 ul. Warsztatowa 2</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;19-500 Gołdap</p>
+                <p style="margin-top: 15px;">🕒 Pon - Pt: <strong>11:30 – 18:00</strong></p>
+                <p>🕒 Niedziela: <strong>11:30 – 18:00</strong></p>
+                <p style="color: var(--primary);">❌ Sobota: <strong>Zamknięte</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nóż Widelec Gołdap. Projekt i wykonanie: [Twoje Imię/Nazwa]</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
